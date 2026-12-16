@@ -8,3 +8,9 @@ wheels/
 
 # Virtual environments
 .venv
+
+# Notebooks and data
+notebooks
+
+# Sensitive information
+.env

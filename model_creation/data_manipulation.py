@@ -5,11 +5,20 @@ import spacy
 
 class TextToTrainData:
 
-    def __init__(self, text):
+    def __init__(self, text, model_version):
 
         self.text = text
+        self.model_version = model_version
 
 
-    def next_word_target(text):
+    def load_model(model_version):
 
-        for i in range(len(text)):
+        model = spacy.load(model_version)
+
+        return model
+
+    def text_to_doc(text, model):
+
+        doc = model(text)
+
+        return doc
