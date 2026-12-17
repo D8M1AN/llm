@@ -8,9 +8,13 @@ wheels/
 
 # Virtual environments
 .venv
+uv.lock
 
 # Notebooks and data
 notebooks
 
 # Sensitive information
 .env
+
+# Junk
+.DS_Store

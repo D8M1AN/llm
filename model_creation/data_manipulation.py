@@ -5,10 +5,11 @@ import spacy
 
 class TextToTrainData:
 
-    def __init__(self, text, model_version):
+    def __init__(self, text, model_version, word_len=17):
 
         self.text = text
         self.model_version = model_version
+        self.word_len = word_len
 
 
     def load_model(model_version):
@@ -22,3 +23,15 @@ class TextToTrainData:
         doc = model(text)
 
         return doc
+
+    def next_word_target(doc, word_len):
+
+        sentences = pd.DataFrame()
+        targets = pd.DataFrame()
+
+        for i in len(doc):
+
+            sentence = list(doc)[i:i + word_len]
+            target = list(doc)[i + word_len + 1]
+
+            sentence
