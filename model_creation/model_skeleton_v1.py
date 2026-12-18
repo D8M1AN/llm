@@ -4,7 +4,6 @@ import numpy as np
 import pandas as pd
 
 
-
 class Model(nn.Module):
 
     def __init__(self, hidden_size, embedding, n_layers=1, dropout=0):
@@ -18,7 +17,7 @@ class Model(nn.Module):
 
         self.gru = nn.GRU(
             hidden_size=hidden_size, embedding=embedding, n_layers=n_layers,
-            dropout=(0, if n_layers == 1, else dropout), bidirectional=True
+            dropout= (0 if n_layers == 1 else dropout), bidirectional=True
         )
 
     def init_model(self, input_seq, input_lens, hidden=None):
